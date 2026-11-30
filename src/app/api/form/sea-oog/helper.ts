@@ -11,13 +11,6 @@ export function OogLineFormatter({
   linesRates: LinesChargesType
   oogQuantities: IgQuantitiesType
 }) {
-  const totalQuantity =
-    (oogQuantities['OT20'] || 0) +
-    (oogQuantities['OT40'] || 0) +
-    (oogQuantities['FR20'] || 0) +
-    (oogQuantities['FR40'] || 0) +
-    (oogQuantities['FR45'] || 0)
-
   let sea_freights_records = []
   let locals = []
   let sea_freights = []
@@ -71,8 +64,8 @@ export function OogLineFormatter({
         }
         // Local charges - only process once (idx == 0)
         if (idx == 0 && item.is_considered_for_total) {
-          const multipleByTotalQuantityCode = ['MDF', 'ESF', 'BLF']
-          const multipleBySpecificQuantityCode = ['THO']
+          // Export fees (MDF, ESF, BLF) use each container size's own price, same as THO
+          const multipleBySpecificQuantityCode = ['THO', 'MDF', 'ESF', 'BLF']
           let ot2 = (oogQuantities['OT20'] || 0) > 0 ? item.d2 : 0
           let ot4 = (oogQuantities['OT40'] || 0) > 0 ? item.d4 : 0
           let fr2 = (oogQuantities['FR20'] || 0) > 0 ? item.d2 : 0
@@ -89,9 +82,7 @@ export function OogLineFormatter({
             fr5 = fr5 * OOG_ADDITIONAL_THO_MULTIPLIER
           }
 
-          if (multipleByTotalQuantityCode.includes(item.code)) {
-            total = item.d2 * totalQuantity
-          } else if (multipleBySpecificQuantityCode.includes(item.code)) {
+          if (multipleBySpecificQuantityCode.includes(item.code)) {
             ot2 = ot2 * (oogQuantities['OT20'] || 0)
             ot4 = ot4 * (oogQuantities['OT40'] || 0)
             fr2 = fr2 * (oogQuantities['FR20'] || 0)
