@@ -57,7 +57,13 @@ export const CargoAllForm = () => {
           }}
           className="w-full"
         />
-        {!isWarehouse && <CalendarWrapper label="Ready to Load" field="date" />}
+        {!isWarehouse && (
+          <CalendarWrapper
+            label="Ready to Load"
+            field="date"
+            labelClass="required"
+          />
+        )}
       </div>
       <div className="flex w-full flex-col items-center justify-center space-x-2 md:flex-row">
         {!isWarehouse && (
