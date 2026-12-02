@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
+import { lbsToKg } from '@/lib/utils'
 
 type CbmComponentProps = {
   fieldArrayName: string
@@ -60,7 +61,7 @@ export const CbmComponent = ({
       volumeUnit === 'CM' ? totalVolume / 1000000 : totalVolume / 61024
     const ton =
       weightUnit === 'KG' ? totalWeight / 1000 : totalWeight / 2204.62262
-    const kg = weightUnit === 'KG' ? totalWeight : totalWeight * 2204.62262
+    const kg = weightUnit === 'KG' ? totalWeight : lbsToKg(totalWeight)
 
     setTotals({ cbm, ton, kg })
 
