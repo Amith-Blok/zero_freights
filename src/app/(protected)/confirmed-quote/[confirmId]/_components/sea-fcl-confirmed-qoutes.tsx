@@ -16,6 +16,7 @@ export default async function SeaFclConfirmedQuotes(params: ConfirmedQuote) {
     locations,
     carrier,
     service_type,
+    port_to_days,
     data,
     container_types,
     total_cost,
@@ -26,7 +27,9 @@ export default async function SeaFclConfirmedQuotes(params: ConfirmedQuote) {
   const userEmail = dbUser.email ?? ''
   const userPhone = formatPhoneNumber(dbUser.phone ?? '')
   const userCompany = toTitleCase(dbUser.companyName ?? '')
-  const transitTimeInfo = 'N/A'
+  const transitTimeInfo = port_to_days
+    ? `Est. ${port_to_days} days port to port`
+    : 'N/A'
   const origin = locations[0].name
   const destination = locations[locations.length - 1].name
   const targetCurrency = 'USD'
