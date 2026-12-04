@@ -16,7 +16,7 @@ export default async function SeaIgConfirmedQuotes(params: ConfirmedQuote) {
     locations,
     carrier,
     service_type,
-    estimated_days,
+    port_to_days,
     data,
     container_types,
     total_cost,
@@ -27,8 +27,8 @@ export default async function SeaIgConfirmedQuotes(params: ConfirmedQuote) {
   const userEmail = dbUser.email ?? ''
   const userPhone = formatPhoneNumber(dbUser.phone ?? '')
   const userCompany = toTitleCase(dbUser.companyName ?? '')
-  const transitTimeInfo = estimated_days
-    ? `Est. ${estimated_days} days port to port`
+  const transitTimeInfo = port_to_days
+    ? `Est. ${port_to_days} days port to port`
     : 'N/A'
   const origin = locations[0].name
   const destination = locations[locations.length - 1].name
