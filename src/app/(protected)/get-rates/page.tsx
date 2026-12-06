@@ -9,6 +9,7 @@ import { BlokVerificationDialogForm } from '@/components/auth/blok-verificaiton-
 import { getSeaFormDataByOfferId } from '@/data/offer/offer'
 
 export default async function HomePage(props: {
+  // NOTE: If offerId is provided, the saved offer data will be loaded (As of Now Sea FCL only)
   searchParams: Promise<{ mode: string; offerId?: string }>
 }) {
   const user = await getUser()
