@@ -8,6 +8,7 @@ import {
   Offer,
 } from '@/models/offer/shared-types'
 import { OfferSeaFclDataTable } from '@/components/data-table/offer-sea-fcl-data-table'
+import { formatQuoteDate } from '@/lib/utils'
 
 interface SeaFclComponentProps {
   offerId: string
@@ -20,19 +21,6 @@ interface SeaFclComponentProps {
   currency: 'INR' | 'USD'
   // Validity date of the selected line (same as "Valid Until" on the offer card)
   validTo?: string
-}
-
-// Formats a date as e.g. "24 Nov 2026" in Indian time
-const formatQuoteDate = (date?: Date | string | null) => {
-  if (!date) return ''
-  const parsed = new Date(date)
-  if (isNaN(parsed.getTime())) return ''
-  return parsed.toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'Asia/Kolkata',
-  })
 }
 
 export default function SeaFclComponent({
