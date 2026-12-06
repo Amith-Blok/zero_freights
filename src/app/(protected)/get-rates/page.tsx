@@ -6,15 +6,17 @@ import { CardWrapper } from '@/components/shared/card-wrapper'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { getUser } from '@/lib/user'
 import { BlokVerificationDialogForm } from '@/components/auth/blok-verificaiton-dailog-form'
-import { getSeaFormDataForEdit } from '@/data/edit-shipment'
+import { getSeaFormDataByOfferId } from '@/data/offer/offer'
 
 export default async function HomePage(props: {
-  searchParams: Promise<{ mode: string; edit?: string }>
+  searchParams: Promise<{ mode: string; offerId?: string }>
 }) {
   const user = await getUser()
 
   const searchParams = await props.searchParams
-  let defaultMode = searchParams.mode ?? 'SEA'
+  let defaultMode = searchParams.mode ?? ''
+  let offerId = searchParams.offerId ?? null
+
   if (!['SEA', 'LAND', 'AIR', 'WAR'].includes(defaultMode)) {
     defaultMode = 'SEA'
   }
@@ -29,9 +31,9 @@ export default async function HomePage(props: {
   }
   // Edit shipment details: load the saved sea form of this offer (owner only)
   const seaInitialData =
-    searchParams.edit && user?.id
-      ? await getSeaFormDataForEdit({
-          offerId: searchParams.edit,
+    offerId && user?.id
+      ? await getSeaFormDataByOfferId({
+          offerId: offerId,
           userId: user.id,
         })
       : null

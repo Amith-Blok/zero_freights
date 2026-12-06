@@ -43,7 +43,7 @@ const OfferComp = async ({ id }: { id: string }) => {
       {canEdit && (
         <div className="mb-4 flex justify-end">
           <Button asChild variant="outline">
-            <Link href={`/get-rates?mode=SEA&edit=${id}`}>
+            <Link href={`/get-rates?mode=SEA&offerId=${id}`}>
               Edit shipment details
             </Link>
           </Button>
