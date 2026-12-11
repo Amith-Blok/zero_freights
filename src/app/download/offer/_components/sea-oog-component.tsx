@@ -8,6 +8,7 @@ import {
   IgContainerCost,
 } from '@/models/offer/shared-types'
 import { OfferSeaGaugeDataTable } from '@/components/data-table/offer-sea-gauge-data-table'
+import { formatQuoteDate } from '@/lib/utils'
 
 interface SeaOogComponentProps {
   offerId: string
@@ -18,6 +19,8 @@ interface SeaOogComponentProps {
   totalCharges: IgContainerCost[]
   totalCost: number
   currency: 'INR' | 'USD'
+  // Validity date of the selected line (same as "Valid Until" on the offer card)
+  validTo?: string
 }
 export default async function SeaOogComponent({
   offerId,
@@ -28,6 +31,7 @@ export default async function SeaOogComponent({
   containerDetails,
   totalCost,
   currency,
+  validTo,
 }: SeaOogComponentProps) {
   const containerLabels = {
     ot2:
@@ -68,8 +72,8 @@ export default async function SeaOogComponent({
               company: offer.user.companyName ?? '',
               address: offer.bill_to,
             }}
-            validFrom={offer.created_at?.toISOString() ?? ''}
-            validTo={offer.created_at?.toISOString() ?? ''}
+            validFrom={formatQuoteDate(offer.created_at)}
+            validTo={formatQuoteDate(validTo)}
             placeOfSupply={offer.place_of_supply}
             shipTo={offer.bill_to}
             subject={subject}
