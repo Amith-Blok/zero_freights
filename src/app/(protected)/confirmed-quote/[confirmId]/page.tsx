@@ -17,7 +17,10 @@ export default async function ConfirmedQuoteDetailsPage(props: {
   params: Promise<{ confirmId: string }>
 }) {
   const params = await props.params
-  const confirmQuote = await getConfirmedQuoteById(params.confirmId)
+  // A wrong booking ID shows the "not found" page instead of a crash
+  const confirmQuote = await getConfirmedQuoteById(params.confirmId).catch(
+    () => null
+  )
   if (!confirmQuote) return notFound()
 
   const { blok_id, mode } = confirmQuote
