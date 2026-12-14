@@ -37,6 +37,7 @@ export const AllDataCombobox = <T,>({
     formState: { errors },
     resetField,
     getValues,
+    clearErrors,
   } = useFormContext()
   const { isPrefilling } = useContext(FormMetaProvider)
 
@@ -114,6 +115,8 @@ export const AllDataCombobox = <T,>({
                 setInputValue(getOptionLabel(selectedOption))
                 onChange(selectedOption)
                 valueSetterCallback(selectedOption)
+                // A valid option was picked, so remove the old error message
+                clearErrors(fieldName)
               } else {
                 onChange(null)
               }
