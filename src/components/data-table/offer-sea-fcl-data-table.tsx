@@ -13,7 +13,28 @@ type DataType = {
   total: number
 }
 // Mobile Card Component for individual rows
-const MobileDataCard = ({ item, index }: { item: DataType; index: number }) => {
+const MobileDataCard = ({
+  item,
+  index,
+  currency,
+  containerLabels,
+}: {
+  item: DataType
+  index: number
+  currency: 'INR' | 'USD'
+  containerLabels: {
+    d2?: string | null
+    d4?: string | null
+    d5?: string | null
+  }
+}) => {
+  const curencyFormater = currency === 'INR' ? inFormater : usFormater
+  const cells = [
+    containerLabels?.d2 ? { label: containerLabels.d2, value: item.d2 } : null,
+    containerLabels?.d4 ? { label: containerLabels.d4, value: item.d4 } : null,
+    containerLabels?.d5 ? { label: containerLabels.d5, value: item.d5 } : null,
+    { label: 'Total', value: item.total },
+  ].filter((cell): cell is { label: string; value: number } => cell !== null)
   return (
     <Card className="mb-3">
       <CardHeader>
@@ -22,15 +43,15 @@ const MobileDataCard = ({ item, index }: { item: DataType; index: number }) => {
         </CardTitle>
       </CardHeader>
       <CardContent className="p-4">
-        <div className="grid grid-cols-3 gap-3 text-sm">
-          <div className="text-center">
-            <div className="mb-1 text-sm text-gray-500">USD</div>
-            <div className="font-medium">{usFormater.format(item.d2)}</div>
-          </div>
-          <div className="text-center">
-            <div className="mb-1 text-sm text-gray-500">INR</div>
-            <div className="font-medium">{inFormater.format(item.d2)}</div>
-          </div>
+        <div className="grid grid-cols-2 gap-3 text-sm">
+          {cells.map((cell) => (
+            <div key={cell.label} className="text-center">
+              <div className="mb-1 text-sm text-gray-500">{cell.label}</div>
+              <div className="font-medium">
+                {curencyFormater.format(cell.value)}
+              </div>
+            </div>
+          ))}
         </div>
       </CardContent>
     </Card>
@@ -157,7 +178,13 @@ export const OfferSeaFclDataTable = ({
           <p className="text-sm text-gray-600">Breakdown by container type</p>
         </div>
         {data.map((item, index) => (
-          <MobileDataCard key={index} item={item} index={index} />
+          <MobileDataCard
+            key={index}
+            item={item}
+            index={index}
+            currency={currency}
+            containerLabels={containerLabels}
+          />
         ))}
       </div>
 
