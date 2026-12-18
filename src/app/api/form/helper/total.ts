@@ -65,8 +65,19 @@ export const calculateIgTotalOfferCost = (
 ) => {
   return containerRates.reduce(
     (acc, rate) => {
+      //INR
+      acc.inr.ot2 += currencyConverter({
+        cost: rate.ot2 || 0,
+        sourceCurrency: rate.currency as 'USD' | 'INR' | 'EUR',
+        targetCurrency: 'INR',
+      })
+      acc.inr.ot4 += currencyConverter({
+        cost: rate.ot4 || 0,
+        sourceCurrency: rate.currency as 'USD' | 'INR' | 'EUR',
+        targetCurrency: 'INR',
+      })
       acc.inr.fr2 += currencyConverter({
-        cost: rate.fr2,
+        cost: rate.fr2 || 0,
         sourceCurrency: rate.currency as 'USD' | 'INR' | 'EUR',
         targetCurrency: 'INR',
       })
@@ -85,16 +96,8 @@ export const calculateIgTotalOfferCost = (
         sourceCurrency: rate.currency as 'USD' | 'INR' | 'EUR',
         targetCurrency: 'INR',
       })
-      acc.usd.fr2 += currencyConverter({
-        cost: rate.fr2 || 0,
-        sourceCurrency: rate.currency as 'USD' | 'INR' | 'EUR',
-        targetCurrency: 'INR',
-      })
-      acc.usd.fr4 += currencyConverter({
-        cost: rate.fr4 || 0,
-        sourceCurrency: rate.currency as 'USD' | 'INR' | 'EUR',
-        targetCurrency: 'INR',
-      })
+
+      //USD
       acc.usd.ot2 += currencyConverter({
         cost: rate.ot2 || 0,
         sourceCurrency: rate.currency as 'USD' | 'INR' | 'EUR',
