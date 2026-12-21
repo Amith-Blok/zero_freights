@@ -50,7 +50,8 @@ export const AirFormSchema = z.object({
         invalid_type_error: 'Invalid location',
       }
     )
-    .optional(),
+    .nullish()
+    .transform((value) => value ?? undefined),
   des_country: z.string().refine(
     (value) => {
       return AIR_COUNTRIES.includes(value as any)
@@ -95,7 +96,8 @@ export const AirFormSchema = z.object({
       },
       { invalid_type_error: 'Invalid location' }
     )
-    .optional(),
+    .nullish()
+    .transform((value) => value ?? undefined),
   air_load: z.array(
     z.object({
       air_wid: z.coerce.number(),

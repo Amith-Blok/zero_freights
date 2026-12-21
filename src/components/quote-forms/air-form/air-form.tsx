@@ -1,5 +1,5 @@
 'use client'
-import { useForm, FormProvider } from 'react-hook-form'
+import { useForm, FormProvider, DefaultValues } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import { CargoAllForm } from '../_components/cargo-all-form'
@@ -16,6 +16,7 @@ import { LoadAirForm } from './load-air-form'
 import { useTransition } from 'react'
 import { useToast } from '@/hooks/use-toast'
 import { FormMetaProvider } from '@/provider'
+import { usePrefilling } from '@/hooks/use-prefilling'
 import { DevTool } from '@hookform/devtools'
 import {
   AlertDialogWrapper,
@@ -23,12 +24,21 @@ import {
   useAlertDialog,
 } from '../_components/alert-dialog-wrapper'
 
-export const AirForm = () => {
+// initialData: saved details from an earlier search (Edit shipment details)
+export const AirForm = ({
+  initialData,
+}: {
+  initialData?: Record<string, unknown> | null
+}) => {
   const airForm = useForm<AirFormTypes>({
     resolver: zodResolver(AirFormSchema),
-    defaultValues: AIR_DEFAULT_VALUES,
+    defaultValues: {
+      ...AIR_DEFAULT_VALUES,
+      ...initialData,
+    } as DefaultValues<AirFormTypes>,
   })
 
+  const isPrefilling = usePrefilling(!!initialData)
   const [loading, startTransition] = useTransition()
   const { toast } = useToast()
   const { open, type, customConfig, showAlert, onOpenChange } = useAlertDialog()
@@ -77,7 +87,7 @@ export const AirForm = () => {
   const router = useRouter()
 
   return (
-    <FormMetaProvider.Provider value={{ loading }}>
+    <FormMetaProvider.Provider value={{ loading, isPrefilling }}>
       <FormProvider {...airForm}>
         <form onSubmit={airForm.handleSubmit(onHandleSubmit)}>
           <div className="flex w-full flex-col gap-2 bg-white lg:flex-row">
