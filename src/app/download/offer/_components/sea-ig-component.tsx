@@ -73,6 +73,7 @@ export default async function SeaIgComponent({
             placeOfSupply={offer.place_of_supply}
             shipTo={offer.bill_to}
             subject={subject}
+            locations={offer.locations}
           >
             <OfferSeaGaugeDataTable
               data={totalCharges}
