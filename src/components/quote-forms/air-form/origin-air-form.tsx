@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useContext, useEffect, useMemo } from 'react'
+import { FormMetaProvider } from '@/provider'
 import { CheckBoxWrapper } from '../_components/form-wrapper/check-box-wrapper'
 import { FilteredCombobox } from '../_components/filtered-combobox'
 import { Prediction } from '@/types/google'
@@ -21,10 +22,15 @@ export const OriginAirForm = () => {
   }) as string
   const watchPick = useWatch({ control, name: 'pickup_check' }) as boolean
 
+  const { isPrefilling } = useContext(FormMetaProvider)
+
   useEffect(() => {
-    resetField('pickup_location')
+    // Edit shipment: keep the saved details on first load
+    if (isPrefilling?.current) return
+    // null, not undefined: undefined would bring back the saved location
+    setValue('pickup_location', null)
     resetField('ori_airport')
-  }, [watchPick, watchOriCountry, resetField])
+  }, [watchPick, watchOriCountry, resetField, setValue, isPrefilling])
 
   const resetString = useMemo(() => {
     return `${watchOriCountry}-${watchPlaceId}-${watchPick}`
