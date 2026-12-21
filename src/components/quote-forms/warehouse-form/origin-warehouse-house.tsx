@@ -6,7 +6,8 @@ import { SeaPortsType } from '@/models/sea-ports'
 import { FilteredCombobox } from '../_components/filtered-combobox'
 import { Prediction } from '@/types/google'
 import { WAREHOUSE_COUNTRIES_OPTION } from '@/constants/warehosue'
-import { useEffect } from 'react'
+import { useContext, useEffect } from 'react'
+import { FormMetaProvider } from '@/provider'
 import { CountryCombobox } from '../_components/form-wrapper/country-combobox'
 export const OriginWarehouseForm = () => {
   const { setValue, control } = useFormContext()
@@ -19,10 +20,14 @@ export const OriginWarehouseForm = () => {
   const googleLink = `/api/autos/google?country=${watchCountry}`
   const fetchUrl = watchMode === 'LTL_WAREHOUSE' ? airportLink : seaportLink
 
+  const { isPrefilling } = useContext(FormMetaProvider)
   useEffect(() => {
+    // Edit shipment: keep the saved details on first load
+    if (isPrefilling?.current) return
     if (watchPickupLocation) {
-      setValue('pickup_location', undefined)
-      setValue('delivery_location', undefined)
+      // null, not undefined: undefined would bring back the saved location
+      setValue('pickup_location', null)
+      setValue('delivery_location', null)
     }
   }, [setValue, watchMode, watchGoogleCheck])
 
