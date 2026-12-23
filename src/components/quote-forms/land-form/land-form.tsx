@@ -1,5 +1,5 @@
 'use client'
-import { useForm, FormProvider } from 'react-hook-form'
+import { useForm, FormProvider, DefaultValues } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CardWrapper } from '../../shared/card-wrapper'
 import { CargoAllForm } from '../_components/cargo-all-form'
@@ -13,13 +13,23 @@ import { LAND_DEFAULT_VALUES } from '@/constants/land-constant'
 import { useToast } from '@/hooks/use-toast'
 import { useTransition } from 'react'
 import { FormMetaProvider } from '@/provider'
+import { usePrefilling } from '@/hooks/use-prefilling'
 
-export const LandForm = () => {
+// initialData: saved details from an earlier search (Edit shipment details)
+export const LandForm = ({
+  initialData,
+}: {
+  initialData?: Record<string, unknown> | null
+}) => {
   const landForm = useForm<LandFormType>({
     resolver: zodResolver(LandFormSchema),
-    defaultValues: LAND_DEFAULT_VALUES,
+    defaultValues: {
+      ...LAND_DEFAULT_VALUES,
+      ...initialData,
+    } as DefaultValues<LandFormType>,
   })
 
+  const isPrefilling = usePrefilling(!!initialData)
   const [loading, startTransition] = useTransition()
   const { toast } = useToast()
   const router = useRouter()
@@ -56,7 +66,7 @@ export const LandForm = () => {
   }
 
   return (
-    <FormMetaProvider.Provider value={{ loading }}>
+    <FormMetaProvider.Provider value={{ loading, isPrefilling }}>
       <FormProvider {...landForm}>
         <form onSubmit={landForm.handleSubmit(onHandleSubmit)}>
           {/* restore history */}
