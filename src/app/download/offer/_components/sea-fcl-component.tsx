@@ -8,6 +8,7 @@ import {
   Offer,
 } from '@/models/offer/shared-types'
 import { OfferSeaFclDataTable } from '@/components/data-table/offer-sea-fcl-data-table'
+import { formatQuoteDate } from '@/lib/utils'
 
 interface SeaFclComponentProps {
   offerId: string
@@ -18,7 +19,10 @@ interface SeaFclComponentProps {
   totalCharges: ContainerCost[]
   totalCost: number
   currency: 'INR' | 'USD'
+  // Validity date of the selected line (same as "Valid Until" on the offer card)
+  validTo?: string
 }
+
 export default function SeaFclComponent({
   offerId,
   lineName,
@@ -28,6 +32,7 @@ export default function SeaFclComponent({
   containerDetails,
   totalCost,
   currency,
+  validTo,
 }: SeaFclComponentProps) {
   const containerLabels = {
     d2:
@@ -60,8 +65,8 @@ export default function SeaFclComponent({
               company: offer.user.companyName ?? '',
               address: offer.bill_to,
             }}
-            validFrom={offer.created_at?.toISOString() ?? ''}
-            validTo={offer.created_at?.toISOString() ?? ''}
+            validFrom={formatQuoteDate(offer.created_at)}
+            validTo={formatQuoteDate(validTo)}
             placeOfSupply={offer.place_of_supply}
             shipTo={offer.bill_to}
             subject={subject}

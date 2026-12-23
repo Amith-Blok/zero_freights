@@ -2,6 +2,7 @@ import mongoosedb from '@/lib/mongoose-db'
 import { OfferModel } from '@/models/offer/offer'
 import { OfferZodSchema } from '@/schema/models/offer'
 import { z } from 'zod'
+import { getFormById } from '../form'
 
 export const getOfferById = async (
   id: string
@@ -70,5 +71,31 @@ export const getPaginatedOffers = async (params: {
       limit,
       totalPages: Math.ceil(total / limit),
     },
+  }
+}
+export const getSeaFormDataByOfferId = async (params: {
+  offerId: string
+  userId: string
+}): Promise<Record<string, unknown> | null> => {
+  const { offerId, userId } = params
+  try {
+    const offer = await getOfferById(offerId)
+    // Only the owner of the offer can load its details
+    if (offer.user_id !== userId) return null
+    // For now only Ocean FCL offers can be edited
+    if (offer.mode !== 'SEA_FCL') return null
+
+    const form = await getFormById(offer.form_id)
+    // Some routes save { success, data: {...} }, others save the data directly
+    const saved = form.data as Record<string, unknown>
+    const data =
+      saved.success === true && saved.data && typeof saved.data === 'object'
+        ? (saved.data as Record<string, unknown>)
+        : saved
+    if (data.modes !== 'FCL') return null
+    return data
+  } catch (error) {
+    console.log('could not load form for edit', error)
+    return null
   }
 }
