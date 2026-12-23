@@ -36,13 +36,19 @@ export default async function OfferPage(props: {
 
 const OfferComp = async ({ id }: { id: string }) => {
   const offers = await getOfferById(id)
+  // Edit shipment details: for now only for Ocean FCL offers
+  const canEdit = Boolean(offers) // now every quote type can be edited
   return (
     <>
-      <div className="mb-4 flex justify-end">
-        <Button asChild variant="outline">
-          <Link href={`/get-rates?offerId=${id}`}>Edit shipment details</Link>
-        </Button>
-      </div>
+      {canEdit && (
+        <div className="mb-4 flex justify-end">
+          <Button asChild variant="outline">
+            <Link href={`/get-rates?offerId=${id}`}>
+              Edit shipment details
+            </Link>
+          </Button>
+        </div>
+      )}
       <OfferRates id={id} offers={offers} />
     </>
   )
