@@ -65,6 +65,7 @@ export default async function SeaDGComponent({
             placeOfSupply={offer.place_of_supply}
             shipTo={offer.bill_to}
             subject={subject}
+            locations={offer.locations}
           >
             <OfferSeaFclDataTable
               data={totalCharges}

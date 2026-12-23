@@ -70,6 +70,7 @@ export default function SeaFclComponent({
             placeOfSupply={offer.place_of_supply}
             shipTo={offer.bill_to}
             subject={subject}
+            locations={offer.locations}
           >
             <OfferSeaFclDataTable
               data={totalCharges}
