@@ -79,6 +79,19 @@ export const inFormater = new Intl.NumberFormat('en-IN', {
   maximumFractionDigits: 2,
 })
 
+// Formats a date as e.g. "24 Nov 2026" in Indian time
+export const formatQuoteDate = (date?: Date | string | null) => {
+  if (!date) return ''
+  const parsed = new Date(date)
+  if (isNaN(parsed.getTime())) return ''
+  return parsed.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  })
+}
+
 export function formatPhoneNumber(raw: string): string {
   if (!raw.startsWith('+')) return raw
 
