@@ -24,6 +24,8 @@ export const TRINIDAD_AND_TOBAGO_OPTION = {
 }
 export const BARBADOS_OPTION = { value: 'BB', label: 'Barbados' }
 export const SAINT_LUCIA_OPTION = { value: 'LC', label: 'Saint Lucia' }
+export const GUATEMALA_OPTION = { value: 'GT', label: 'Guatemala' }
+export const HONDURAS_OPTION = { value: 'HN', label: 'Honduras' }
 
 // SOUTH AMERICA
 export const BRAZIL_OPTION = { value: 'BR', label: 'Brazil' }
@@ -31,6 +33,8 @@ export const ARGENTINA_OPTION = { value: 'AR', label: 'Argentina' }
 export const CHILE_OPTION = { value: 'CL', label: 'Chile' }
 export const COLOMBIA_OPTION = { value: 'CO', label: 'Colombia' }
 export const PERU_OPTION = { value: 'PE', label: 'Peru' }
+export const ECUADOR_OPTION = { value: 'EC', label: 'Ecuador' }
+export const URUGUAY_OPTION = { value: 'UY', label: 'Uruguay' }
 
 // EUROPE
 export const BELGIUM_OPTION = { value: 'BE', label: 'Belgium' }
@@ -97,6 +101,14 @@ export const NIGERIA_OPTION = { value: 'NG', label: 'Nigeria' }
 export const ETHIOPIA_OPTION = { value: 'ET', label: 'Ethiopia' }
 export const EGYPT_OPTION = { value: 'EG', label: 'Egypt' }
 export const MOROCCO_OPTION = { value: 'MA', label: 'Morocco' }
+export const ALGERIA_OPTION = { value: 'DZ', label: 'Algeria' }
+export const GHANA_OPTION = { value: 'GH', label: 'Ghana' }
+export const NAMIBIA_OPTION = { value: 'NA', label: 'Namibia' }
+export const SENEGAL_OPTION = { value: 'SN', label: 'Senegal' }
+export const TOGO_OPTION = { value: 'TG', label: 'Togo' }
+export const IVORY_COAST_OPTION = { value: 'CI', label: 'Ivory Coast' }
+export const DJIBOUTI_OPTION = { value: 'DJ', label: 'Djibouti' }
+export const DR_CONGO_OPTION = { value: 'CD', label: 'DR Congo' }
 
 export const INDIAN_SUBCONTINENT_COUNTRIES_OPTIONS = [
   INDIA_OPTION,
@@ -117,6 +129,8 @@ export const CENTRAL_AMERICA_COUNTRIES_OPTIONS = [
   TRINIDAD_AND_TOBAGO_OPTION,
   BARBADOS_OPTION,
   SAINT_LUCIA_OPTION,
+  GUATEMALA_OPTION,
+  HONDURAS_OPTION,
 ]
 
 export const SOUTH_AMERICA_COUNTRIES_OPTIONS = [
@@ -125,6 +139,8 @@ export const SOUTH_AMERICA_COUNTRIES_OPTIONS = [
   CHILE_OPTION,
   COLOMBIA_OPTION,
   PERU_OPTION,
+  ECUADOR_OPTION,
+  URUGUAY_OPTION,
 ]
 export const EUROPE_COUNTRIES_OPTIONS = [
   BELGIUM_OPTION,
@@ -188,6 +204,14 @@ export const AFRICA_COUNTRIES_OPTIONS = [
   ETHIOPIA_OPTION,
   EGYPT_OPTION,
   MOROCCO_OPTION,
+  ALGERIA_OPTION,
+  GHANA_OPTION,
+  NAMIBIA_OPTION,
+  SENEGAL_OPTION,
+  TOGO_OPTION,
+  IVORY_COAST_OPTION,
+  DJIBOUTI_OPTION,
+  DR_CONGO_OPTION,
 ]
 
 export const ALL_COUNTRIES_OPTIONS = [
@@ -201,7 +225,6 @@ export const ALL_COUNTRIES_OPTIONS = [
   ...SOUTH_EAST_ASIA_COUNTRIES_OPTIONS,
   ...FAR_EAST_COUNTRIES_OPTIONS,
   ...AFRICA_COUNTRIES_OPTIONS,
-  ...SOUTH_AMERICA_COUNTRIES_OPTIONS,
 ]
 
 export const ALL_COUNTRIES_CONST = [
@@ -215,5 +238,4 @@ export const ALL_COUNTRIES_CONST = [
   ...SOUTH_EAST_ASIA_COUNTRIES_OPTIONS,
   ...FAR_EAST_COUNTRIES_OPTIONS,
   ...AFRICA_COUNTRIES_OPTIONS,
-  ...SOUTH_AMERICA_COUNTRIES_OPTIONS,
 ] as const

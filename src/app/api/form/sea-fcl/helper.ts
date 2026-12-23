@@ -175,7 +175,7 @@ export async function getDutyIfNeeded({
     console.log({ duty, des_country })
     if (typeof duty === 'number') {
       let dutyValue = (duty * value) / 100
-      let dutyLabel = `DUTY: ${duty.toFixed(2)}%`
+      let dutyLabel = `DUTY: ${duty.toFixed(2)}% (HS: ${hsn.code})`
       if (des_country == 'US') {
         dutyValue = dutyValue + value * 0.1
         dutyLabel += ' + 10% Tariff'
