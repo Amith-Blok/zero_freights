@@ -214,6 +214,8 @@ export function SeaIgComp({
                 url={`/api/confirmed-quote`}
                 offerId={offerId}
                 validityDate={formatedValidity}
+                // Locks Book Now once the validity date has passed
+                isValid={isValid}
               >
                 <OfferSeaGaugeDataTable
                   data={totalCharges}
