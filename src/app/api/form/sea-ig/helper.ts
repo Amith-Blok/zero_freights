@@ -89,8 +89,8 @@ export function IgLineFormatter({
         }
         // Local charges - only process once (idx == 0)
         if (idx == 0 && item.is_considered_for_total) {
-          const multipleByTotalQuantityCode = ['MDF', 'ESF', 'BLF']
-          const multipleBySpecificQuantityCode = ['THO']
+          // Export fees (MDF, ESF, BLF) use each container size's own price, same as THO
+          const multipleBySpecificQuantityCode = ['THO', 'MDF', 'ESF', 'BLF']
           let ot2 = (igQuantities['OT20'] || 0) > 0 ? item.d2 : 0
           let ot4 = (igQuantities['OT40'] || 0) > 0 ? item.d4 : 0
           let fr2 = (igQuantities['FR20'] || 0) > 0 ? item.d2 : 0
@@ -98,9 +98,7 @@ export function IgLineFormatter({
           let fr5 = (igQuantities['FR45'] || 0) > 0 ? item.d5 : 0
           let total = 0
 
-          if (multipleByTotalQuantityCode.includes(item.code)) {
-            total = item.d2 * totalQuantity
-          } else if (multipleBySpecificQuantityCode.includes(item.code)) {
+          if (multipleBySpecificQuantityCode.includes(item.code)) {
             ot2 = ot2 * (igQuantities['OT20'] || 0)
             ot4 = ot4 * (igQuantities['OT40'] || 0)
             fr2 = fr2 * (igQuantities['FR20'] || 0)

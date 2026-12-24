@@ -8,10 +8,6 @@ export const formatLines = ({
   linesCharges: LinesChargesType
   fclQuantities: FclQuantitiesType
 }) => {
-  const totalQuantity =
-    (fclQuantities['20STD'] || 0) +
-    (fclQuantities['40STD'] || 0) +
-    (fclQuantities['40HC'] || 0)
   let sea_freights_records = []
   let locals = []
   let sea_freights = []
@@ -45,16 +41,14 @@ export const formatLines = ({
         }
         //NOTE: local is gonna be same for all lines thus only one time is needed
         if (idx == 0 && item.is_considered_for_total) {
-          const multipleByTotalQuantityCode = ['MDF', 'ESF', 'BLF']
-          const multipleBySpecificQuantityCode = ['THO']
+          // Export fees (MDF, ESF, BLF) use each container size's own price, same as THO
+          const multipleBySpecificQuantityCode = ['THO', 'MDF', 'ESF', 'BLF']
           let d2 = (fclQuantities['20STD'] || 0) > 0 ? item.d2 : 0
           let d4 = (fclQuantities['40STD'] || 0) > 0 ? item.d4 : 0
           let d5 = (fclQuantities['40HC'] || 0) > 0 ? item.d5 : 0
           let total = 0
 
-          if (multipleByTotalQuantityCode.includes(item.code)) {
-            total = item.d2 * totalQuantity
-          } else if (multipleBySpecificQuantityCode.includes(item.code)) {
+          if (multipleBySpecificQuantityCode.includes(item.code)) {
             d2 = d2 * (fclQuantities['20STD'] || 0)
             d4 = d4 * (fclQuantities['40STD'] || 0)
             d5 = d5 * (fclQuantities['40HC'] || 0)
