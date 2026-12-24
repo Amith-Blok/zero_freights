@@ -206,6 +206,8 @@ export function SeaRFComp({
                 currency={filters.currency}
                 url={`/api/confirmed-quote`}
                 validityDate={formatedValidity}
+                // Locks Book Now once the validity date has passed
+                isValid={isValid}
                 offerId={offerId}
               >
                 <OfferSeaFclDataTable
