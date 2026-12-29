@@ -186,14 +186,19 @@ export async function POST(request: NextRequest) {
         terminalCharge,
         docCharge,
         vgmCharge,
-        ddcCharge,
-        loadUnLoadFee,
+        // DDC and Load Unload are US destination charges
+        ...(des_country === 'US' ? [ddcCharge, loadUnLoadFee] : []),
       ]
 
       if (pickupLTL.inr > 0) quoteTableData.splice(1, 0, pickupLTL)
       if (destinationLTL.inr > 0) {
-        quoteTableData.splice(quoteTableData.length - 2, 0, destinationLTL)
-        if (des_country != 'INR') {
+        // Put trucking before the US-only DDC and Load Unload lines
+        const ltlPosition =
+          des_country === 'US'
+            ? quoteTableData.length - 2
+            : quoteTableData.length
+        quoteTableData.splice(ltlPosition, 0, destinationLTL)
+        if (des_country === 'US') {
           appendUsLtlSurcharges({
             quoteTable: quoteTableData,
             position: quoteTableData.length - 2,
