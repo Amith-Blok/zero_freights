@@ -240,9 +240,9 @@ async function getDutyCost({
       let usd = (duty * value) / 100
       let inr = usd * USD_TO_INR
       if (des_country == 'US') {
-        label += ` + ${tariff}% Tarif`
+        label += ` + ${tariff}% Tariff`
         const tariffValue = (value * tariff) / 100
-        usd += usd + tariffValue
+        usd += tariffValue
         inr = usd * USD_TO_INR
       }
       return {
