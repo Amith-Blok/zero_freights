@@ -226,7 +226,7 @@ export async function POST(request: NextRequest) {
         tags.push(`${value} USD`)
         tags.push(`DUTY: ${duty.toFixed()}%`)
         let dutyCost = (duty * value) / 100
-        let dutyLabel = `Duty ${duty.toFixed(2)}%`
+        let dutyLabel = `Duty ${duty.toFixed(2)}% (HS: ${hsn.code})`
         if (des_country == 'US') {
           dutyCost += dutyCost + value * 0.1
           dutyLabel += ' + 10% Tariff'

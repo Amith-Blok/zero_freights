@@ -236,7 +236,7 @@ async function getDutyCost({
     const tariff = 10
     const duty = await getDutyByHsCodeCountry(hsn.code, des_country)
     if (typeof duty === 'number') {
-      let label = `Duty ${duty.toFixed(2)}%`
+      let label = `Duty ${duty.toFixed(2)}% (HS: ${hsn.code})`
       let usd = (duty * value) / 100
       let inr = usd * USD_TO_INR
       if (des_country == 'US') {

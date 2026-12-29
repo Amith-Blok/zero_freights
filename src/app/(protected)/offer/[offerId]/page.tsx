@@ -3,6 +3,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { getOfferById } from '@/data/offer/offer'
+import { notFound } from 'next/navigation'
 import { SeaFclComp } from './_component/sea-fcl-comp'
 import WarehouseComp from './_component/warehouse-comp'
 import LandComp from './_component/land-comp'
@@ -35,7 +36,9 @@ export default async function OfferPage(props: {
 }
 
 const OfferComp = async ({ id }: { id: string }) => {
-  const offers = await getOfferById(id)
+  // A wrong or deleted quote ID shows the "not found" page instead of a crash
+  const offers = await getOfferById(id).catch(() => null)
+  if (!offers) return notFound()
   // Edit shipment details: for now only for Ocean FCL offers
   const canEdit = offers.mode === 'SEA_FCL'
   return (

@@ -3,7 +3,7 @@ import { currencyConverter } from '@/lib/exchange'
 //US custom fees
 export const DELIVERY_FEE = 85
 export const ISF = 35
-export const CUSTOMS_FEE = 125
+export const CUSTOMS_FEE = 200
 //document charge fee in INR
 export const DOCUMENT_CHARGE_FEE = 5100
 //security manifest document fee in INR
