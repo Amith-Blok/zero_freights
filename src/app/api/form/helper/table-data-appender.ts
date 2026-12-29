@@ -60,6 +60,10 @@ export const appendSeaIgAdditionalFees = ({
     if (removeList?.includes(fee.code)) {
       return
     }
+    // Same as FCL: no ISF or Customs Fee on DAP (buyer clears customs)
+    if (incoterms === 'DAP' && EXCLUDE_FEES_DAP_LIST.includes(fee.code)) {
+      return
+    }
     data.push({
       label: fee.name,
       currency: fee.currency,
