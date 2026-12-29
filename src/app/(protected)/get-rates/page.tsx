@@ -6,10 +6,10 @@ import { CardWrapper } from '@/components/shared/card-wrapper'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { getUser } from '@/lib/user'
 import { BlokVerificationDialogForm } from '@/components/auth/blok-verificaiton-dailog-form'
-import { getSeaFormDataByOfferId } from '@/data/offer/offer'
+import { EditFormData, getFormDataByOfferId } from '@/data/offer/offer'
 
 export default async function HomePage(props: {
-  // NOTE: If offerId is provided, the saved offer data will be loaded (As of Now Sea FCL only)
+  // NOTE: If offerId is provided, the saved offer data will be loaded
   searchParams: Promise<{ mode: string; offerId?: string }>
 }) {
   const user = await getUser()
@@ -30,15 +30,15 @@ export default async function HomePage(props: {
       />
     )
   }
-  // Edit shipment details: load the saved sea form of this offer (owner only)
-  const seaInitialData =
+  // Edit shipment details: load the saved form of this offer (owner only)
+  const editData =
     offerId && user?.id
-      ? await getSeaFormDataByOfferId({
+      ? await getFormDataByOfferId({
           offerId: offerId,
           userId: user.id,
         })
       : null
-  if (seaInitialData) defaultMode = 'SEA'
+  if (editData) defaultMode = editData.tab
   // console.log({ defaultMode })
   return (
     <div className="flex w-full items-center justify-center bg-transparent">
@@ -49,9 +49,9 @@ export default async function HomePage(props: {
         cardClass="my-5  md:m-5 w-full min-h-screen bg-white bg-opacity-95"
       >
         <TabComponent
-          key={defaultMode}
+          key={`${defaultMode}-${editData ? offerId : ''}`}
           defaultTab={defaultMode}
-          seaInitialData={seaInitialData}
+          editData={editData}
         />
       </CardWrapper>
     </div>
@@ -60,8 +60,11 @@ export default async function HomePage(props: {
 
 const TabComponent = async (params: {
   defaultTab: string
-  seaInitialData: Record<string, unknown> | null
+  editData: EditFormData | null
 }) => {
+  // Saved details go only to the form they belong to
+  const savedFor = (tab: EditFormData['tab']) =>
+    params.editData?.tab === tab ? params.editData.data : null
   return (
     <Tabs defaultValue={params.defaultTab}>
       <div className="flex flex-col">
@@ -83,16 +86,16 @@ const TabComponent = async (params: {
         </div>
         <div>
           <TabsContent value="SEA">
-            <SeaForm initialData={params.seaInitialData} />
+            <SeaForm initialData={savedFor('SEA')} />
           </TabsContent>
           <TabsContent value="AIR">
-            <AirForm />
+            <AirForm initialData={savedFor('AIR')} />
           </TabsContent>
           <TabsContent value="LAND">
-            <LandForm />
+            <LandForm initialData={savedFor('LAND')} />
           </TabsContent>
           <TabsContent value="WAR">
-            <WarehouseForm />
+            <WarehouseForm initialData={savedFor('WAR')} />
           </TabsContent>
         </div>
       </div>

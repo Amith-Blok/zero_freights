@@ -1,6 +1,6 @@
 'use client'
 
-import { useForm, FormProvider } from 'react-hook-form'
+import { useForm, FormProvider, DefaultValues } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CardWrapper } from '../../shared/card-wrapper'
 import { DevTool } from '@hookform/devtools'
@@ -17,16 +17,23 @@ import { LoadWarehouseForm } from './load-warehouse-form'
 import { WAREHOUSE_DEFAULT } from '@/constants/warehosue'
 import { OriginWarehouseForm } from './origin-warehouse-house'
 import { FormMetaProvider } from '@/provider'
+import { usePrefilling } from '@/hooks/use-prefilling'
 import { toast } from '@/hooks/use-toast'
 import { useRouter } from 'next/navigation'
 
-export const WarehouseForm = () => {
+// initialData: saved details from an earlier search (Edit shipment details)
+export const WarehouseForm = ({
+  initialData,
+}: {
+  initialData?: Record<string, unknown> | null
+}) => {
   const warehouseForm = useForm<WarehouseFormTypes>({
     resolver: zodResolver(WarehouseFormSchema),
     defaultValues: {
       ...WAREHOUSE_DEFAULT,
       fcl_load: [...WAREHOUSE_DEFAULT.fcl_load],
-    },
+      ...initialData,
+    } as DefaultValues<WarehouseFormTypes>,
   })
 
   const onHandleSubmit = async (data: WarehouseFormTypes) => {
@@ -60,10 +67,11 @@ export const WarehouseForm = () => {
   }
 
   const router = useRouter()
+  const isPrefilling = usePrefilling(!!initialData)
   const [loading, startTransition] = useTransition()
 
   return (
-    <FormMetaProvider.Provider value={{ loading }}>
+    <FormMetaProvider.Provider value={{ loading, isPrefilling }}>
       <FormProvider {...warehouseForm}>
         <form onSubmit={warehouseForm.handleSubmit(onHandleSubmit)}>
           <div className="flex w-full flex-col gap-2 bg-white lg:flex-row">

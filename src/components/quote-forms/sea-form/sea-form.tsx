@@ -19,8 +19,9 @@ import { SeaFormResetStore } from '@/store/form-restore'
 //   SelectValue,
 // } from '@/components/ui/select'
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useTransition } from 'react'
+import { useTransition } from 'react'
 import { FormMetaProvider } from '@/provider'
+import { usePrefilling } from '@/hooks/use-prefilling'
 import {
   AlertDialogWrapper,
   useAlertDialog,
@@ -37,18 +38,13 @@ export const SeaForm = ({
   const seaForm = useForm<SeaFormType>({
     resolver: zodResolver(SeaFormSchema),
     defaultValues: initialData
-      ? (initialData as DefaultValues<SeaFormType>)
+      ? ({
+          ...SEA_DEFAULT_VALUES,
+          ...initialData,
+        } as DefaultValues<SeaFormType>)
       : SEA_DEFAULT_VALUES,
   })
-  // While true, fields keep the saved values instead of clearing them.
-  // It is switched off right after the form first loads.
-  const isPrefilling = useRef(!!initialData)
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      isPrefilling.current = false
-    }, 0)
-    return () => clearTimeout(timer)
-  }, [])
+  const isPrefilling = usePrefilling(!!initialData)
   const router = useRouter()
   const [loading, startTransition] = useTransition()
   const { open, type, customConfig, showAlert, onOpenChange } = useAlertDialog()

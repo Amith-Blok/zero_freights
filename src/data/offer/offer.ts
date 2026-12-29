@@ -73,17 +73,20 @@ export const getPaginatedOffers = async (params: {
     },
   }
 }
-export const getSeaFormDataByOfferId = async (params: {
+export type EditFormData = {
+  tab: 'SEA' | 'AIR' | 'LAND' | 'WAR'
+  data: Record<string, unknown>
+}
+// Saved form details of an offer, used by "Edit shipment details"
+export const getFormDataByOfferId = async (params: {
   offerId: string
   userId: string
-}): Promise<Record<string, unknown> | null> => {
+}): Promise<EditFormData | null> => {
   const { offerId, userId } = params
   try {
     const offer = await getOfferById(offerId)
     // Only the owner of the offer can load its details
     if (offer.user_id !== userId) return null
-    // For now only Ocean FCL offers can be edited
-    if (offer.mode !== 'SEA_FCL') return null
 
     const form = await getFormById(offer.form_id)
     // Some routes save { success, data: {...} }, others save the data directly
@@ -92,8 +95,15 @@ export const getSeaFormDataByOfferId = async (params: {
       saved.success === true && saved.data && typeof saved.data === 'object'
         ? (saved.data as Record<string, unknown>)
         : saved
-    if (data.modes !== 'FCL') return null
-    return data
+    // Empty optional fields are saved as null, but the forms expect undefined
+    const cleaned = Object.fromEntries(
+      Object.entries(data).filter(([, value]) => value !== null)
+    )
+    const tab =
+      offer.mode === 'AIR' || offer.mode === 'LAND' || offer.mode === 'WAR'
+        ? offer.mode
+        : 'SEA'
+    return { tab, data: cleaned }
   } catch (error) {
     console.log('could not load form for edit', error)
     return null

@@ -40,13 +40,16 @@ const OfferComp = async ({ id }: { id: string }) => {
   const offers = await getOfferById(id).catch(() => null)
   if (!offers) return notFound()
   // Edit shipment details: for now only for Ocean FCL offers
-  const canEdit = offers.mode === 'SEA_FCL'
+  const canEdit = Boolean(offers) // now every quote type can be edited
   return (
     <>
       {canEdit && (
         <div className="mb-4 flex justify-end">
-          <Button asChild variant="outline">
-            <Link href={`/get-rates?mode=SEA&offerId=${id}`}>
+          <Button
+            asChild
+            className="bg-green-600 text-white hover:bg-green-500"
+          >
+            <Link href={`/get-rates?offerId=${id}`}>
               Edit shipment details
             </Link>
           </Button>

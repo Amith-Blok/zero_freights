@@ -1,5 +1,6 @@
 'use client'
-import { useEffect } from 'react'
+import { useContext, useEffect } from 'react'
+import { FormMetaProvider } from '@/provider'
 import { SelectWrapper } from '../_components/form-wrapper/select-wrapper'
 import { WAREHOUSE_MODES } from '@/constants'
 import { useFormContext } from 'react-hook-form'
@@ -14,7 +15,10 @@ export const LoadWarehouseForm = () => {
   const { watch, setValue } = useFormContext()
 
   const watchMode: WarehouseModeType = watch('modes')
+  const { isPrefilling } = useContext(FormMetaProvider)
   useEffect(() => {
+    // Edit shipment: keep the saved details on first load
+    if (isPrefilling?.current) return
     if (watchMode == 'LCL_WAREHOUSE') {
       const defaultBulkLoad = [
         {
@@ -44,7 +48,7 @@ export const LoadWarehouseForm = () => {
       setValue('ltl_load', defaultLclLoad)
     }
     setValue('is_google_location', false)
-  }, [watchMode, setValue])
+  }, [watchMode, setValue, isPrefilling])
   return (
     <>
       <SelectWrapper

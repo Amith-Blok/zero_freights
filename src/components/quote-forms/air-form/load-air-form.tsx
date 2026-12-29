@@ -1,12 +1,16 @@
 import { IN_CM, KG_LBS } from '@/constants'
-import { useEffect } from 'react'
+import { useContext, useEffect } from 'react'
+import { FormMetaProvider } from '@/provider'
 import { FieldArrayLoadComp } from '../_components/fieldarray-load-comp'
 import { useFormContext } from 'react-hook-form'
 import { CbmComponent } from '../_components/cbm-comp'
 
 export const LoadAirForm = () => {
   const { setValue } = useFormContext()
+  const { isPrefilling } = useContext(FormMetaProvider)
   useEffect(() => {
+    // Edit shipment: keep the saved details on first load
+    if (isPrefilling?.current) return
     setValue('air_load', [
       {
         air_wid: undefined,
@@ -18,7 +22,7 @@ export const LoadAirForm = () => {
         air_weight_unit: 'KG',
       },
     ])
-  }, [setValue])
+  }, [setValue, isPrefilling])
 
   return (
     <>
