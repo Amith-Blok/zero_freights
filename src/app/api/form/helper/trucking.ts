@@ -226,8 +226,9 @@ export async function newUsLtlTruckingCost({
 
   //BASE TRUCKING RATE
 
+  // First band whose top mile is not passed, so 10.5 miles uses the 11-25 band
   const baseTrucking = US_LTL_FLAT_RATES_BY_MILES.find(
-    (rate) => rate.min <= distance && rate.max >= distance
+    (rate) => distance <= rate.max
   )
   console.log({ baseTrucking })
   const baseTruckingRate = baseTrucking ? baseTrucking.rate : distance * 3
