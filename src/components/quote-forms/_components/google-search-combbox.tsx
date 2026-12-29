@@ -46,6 +46,7 @@ export const GoogleSearch = ({
     control,
     setValue,
     formState: { errors },
+    clearErrors,
   } = useFormContext()
 
   const [options, setOptions] = useState<AutoCompleteOption[]>([])
@@ -153,6 +154,8 @@ export const GoogleSearch = ({
                   lng: null,
                   type: 'address',
                 })
+                // A valid address was picked, so remove the old error message
+                clearErrors(fieldName)
               }
             }}
             renderOption={(props, option) => (
