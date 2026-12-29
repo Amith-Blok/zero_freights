@@ -296,6 +296,7 @@ export default async function QuotePage({
             placeOfSupply={offer.place_of_supply}
             shipTo={offer.bill_to}
             subject={subject}
+            locations={offer.locations}
           >
             <QuoteDataTable
               data={totalCharges}

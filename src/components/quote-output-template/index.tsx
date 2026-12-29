@@ -1,5 +1,7 @@
 'use client'
 import Image from 'next/image'
+import { Location } from '@/models/offer/shared-types'
+import { getQuoteRoute } from '@/lib/quote-route'
 
 interface QuoteTemplateProps {
   children: React.ReactNode
@@ -14,6 +16,7 @@ interface QuoteTemplateProps {
   }
   shipTo: string
   blok_quoteId: string
+  locations: Location[]
 }
 
 export const QuoteTemplate = ({
@@ -25,7 +28,9 @@ export const QuoteTemplate = ({
   billTo,
   shipTo,
   blok_quoteId,
+  locations,
 }: QuoteTemplateProps) => {
+  const { loadingLabel, loading, delivery } = getQuoteRoute(locations)
   return (
     <div className="h-full w-full bg-card">
       <div className="flex items-start justify-between border-b border-solid border-slate-300 p-5">
@@ -45,7 +50,8 @@ export const QuoteTemplate = ({
       <div className="flex">
         <div className="flex w-1/2 flex-col items-start justify-start border-b border-r border-solid border-slate-300 p-5 text-sm">
           <p>
-            <span className="font-medium">#</span>: EST-{blok_quoteId}
+            <span className="font-medium">Quote Number</span>: EST-
+            {blok_quoteId}
           </p>
           <p>
             <span className="font-medium">Estimate Date</span>:{validFrom}
@@ -58,6 +64,12 @@ export const QuoteTemplate = ({
           <p>
             <span className="font-medium">Place of supply</span>:{' '}
             {placeOfSupply}
+          </p>
+          <p>
+            <span className="font-medium">{loadingLabel}</span>: {loading}
+          </p>
+          <p>
+            <span className="font-medium">Delivery Location</span>: {delivery}
           </p>
         </div>
       </div>
