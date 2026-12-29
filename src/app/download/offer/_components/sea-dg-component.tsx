@@ -8,6 +8,7 @@ import {
   Offer,
 } from '@/models/offer/shared-types'
 import { OfferSeaFclDataTable } from '@/components/data-table/offer-sea-fcl-data-table'
+import { formatQuoteDate } from '@/lib/utils'
 
 interface SeaDGComponentProps {
   offerId: string
@@ -18,6 +19,8 @@ interface SeaDGComponentProps {
   totalCharges: ContainerCost[]
   totalCost: number
   currency: 'INR' | 'USD'
+  // Validity date of the selected line (same as "Valid Until" on the offer card)
+  validTo?: string
 }
 export default async function SeaDGComponent({
   offerId,
@@ -28,6 +31,7 @@ export default async function SeaDGComponent({
   containerDetails,
   totalCost,
   currency,
+  validTo,
 }: SeaDGComponentProps) {
   const containerLabels = {
     d2:
@@ -60,8 +64,8 @@ export default async function SeaDGComponent({
               company: offer.user.companyName ?? '',
               address: offer.bill_to,
             }}
-            validFrom={offer.created_at?.toISOString() ?? ''}
-            validTo={offer.created_at?.toISOString() ?? ''}
+            validFrom={formatQuoteDate(offer.created_at)}
+            validTo={formatQuoteDate(validTo)}
             placeOfSupply={offer.place_of_supply}
             shipTo={offer.bill_to}
             subject={subject}

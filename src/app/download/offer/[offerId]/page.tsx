@@ -88,9 +88,10 @@ export default async function QuotePage({
       />
     )
   } else if (offer.mode === 'SEA_DG') {
-    const linesFreightRates = offer.offers.line_charges.find(
+    const selectedLine = offer.offers.line_charges.find(
       (line) => line.line_name === lineName
-    )?.data
+    )
+    const linesFreightRates = selectedLine?.data
     // console.log({ linesFreightRates: linesFreightRates })
     if (!linesFreightRates)
       return (
@@ -124,12 +125,14 @@ export default async function QuotePage({
         containerDetails={offer.container_details}
         totalCost={totalCost}
         currency={currency}
+        validTo={selectedLine?.valid_to}
       />
     )
   } else if (offer.mode === 'SEA_IG') {
-    const lineChargesData = offer.offers.line_charges.find(
+    const selectedLine = offer.offers.line_charges.find(
       (line) => line.line_name === lineName
-    )?.data
+    )
+    const lineChargesData = selectedLine?.data
     // console.log({ linesFreightRates: linesFreightRates })
     if (!lineChargesData)
       return (
@@ -160,12 +163,14 @@ export default async function QuotePage({
         containerDetails={offer.container_details}
         totalCost={totalCost}
         currency={currency as 'INR' | 'USD'}
+        validTo={selectedLine?.valid_to}
       />
     )
   } else if (offer.mode === 'SEA_OOG') {
-    const lineChargesData = offer.offers.line_charges.find(
+    const selectedLine = offer.offers.line_charges.find(
       (line) => line.line_name === lineName
-    )?.data
+    )
+    const lineChargesData = selectedLine?.data
     // console.log({ linesFreightRates: linesFreightRates })
     if (!lineChargesData)
       return (
@@ -199,12 +204,14 @@ export default async function QuotePage({
         containerDetails={offer.container_details}
         totalCost={totalCost}
         currency={currency as 'INR' | 'USD'}
+        validTo={selectedLine?.valid_to}
       />
     )
   } else if (offer.mode === 'SEA_RF') {
-    const linesFreightRates = offer.offers.line_charges.find(
+    const selectedLine = offer.offers.line_charges.find(
       (line) => line.line_name === lineName
-    )?.data
+    )
+    const linesFreightRates = selectedLine?.data
     // console.log({ linesFreightRates: linesFreightRates })
     if (!linesFreightRates)
       return (
@@ -238,6 +245,7 @@ export default async function QuotePage({
         containerDetails={offer.container_details}
         totalCost={totalCost}
         currency={currency}
+        validTo={selectedLine?.valid_to}
       />
     )
   } else if (offer.mode === 'WAR') {
