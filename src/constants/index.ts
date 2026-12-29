@@ -59,11 +59,20 @@ export const BULK_TYPE = [
 
 export const LCL_PACKAGE_TYPE_LIST = [
   { value: 'pallete', label: 'Pallete' },
-  { value: 'boxes', label: 'Boxes/Crates' },
+  { value: 'cartons', label: 'Cartons' },
+  { value: 'boxes', label: 'Boxes' },
+  { value: 'crates', label: 'Crates' },
   { value: 'package', label: 'Packages' },
   { value: 'bag', label: 'Bags' },
 ]
-export const LCL_PACKAGE_TYPE = ['pallete', 'boxes', 'package', 'bag'] as const
+export const LCL_PACKAGE_TYPE = [
+  'pallete',
+  'cartons',
+  'boxes',
+  'crates',
+  'package',
+  'bag',
+] as const
 
 export const FCL_CONTAINER_TYPE_LIST = [
   { value: '20STD', label: '20 Standard' },
